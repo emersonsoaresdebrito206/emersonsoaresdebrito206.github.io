@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>HyperMemória</title>
+<defs><radialGradient id="hm-tile-bg" cx="256" cy="256" r="362" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#181a3e"/><stop offset="0.55" stop-color="#0c0e19"/><stop offset="1" stop-color="#06070c"/></radialGradient><linearGradient id="hm-tile-h" x1="256" y1="104" x2="256" y2="408" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9fd8f7"/><stop offset="1" stop-color="#a99bf5"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#hm-tile-bg)"/>
+<path fill="url(#hm-tile-h)" fill-rule="evenodd" d="M116.16 148.08 A44.08 44.08 0 0 1 204.32 148.08 V187.6 A20.52 20.52 0 0 0 224.84 208.12 H287.16 A20.52 20.52 0 0 0 307.68 187.6 V148.08 A44.08 44.08 0 0 1 395.84 148.08 V363.92 A44.08 44.08 0 0 1 307.68 363.92 V324.4 A20.52 20.52 0 0 0 287.16 303.88 H224.84 A20.52 20.52 0 0 0 204.32 324.4 V363.92 A44.08 44.08 0 0 1 116.16 363.92 Z M219.52 256 a36.48 36.48 0 1 0 72.96 0 a36.48 36.48 0 1 0 -72.96 0 Z"/>
+<circle cx="256" cy="256" r="26.6" fill="#e7c98f"/>
+</svg>

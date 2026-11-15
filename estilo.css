@@ -1,0 +1,44 @@
+/* Paleta da marca HyperMemória (tema escuro único, de propósito) */
+:root {
+  --midnight: #06070c;
+  --panel: #0b0d16;
+  --linha: #1b1f30;
+  --ice: #9fd8f7;
+  --violet: #a99bf5;
+  --gold: #e7c98f;
+  --ivory: #eef0f7;
+  --muted: #8f96b2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--midnight);
+  color: var(--ivory);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.pagina { max-width: 680px; margin: 0 auto; padding-block: 56px 40px; display: flex; flex-direction: column; gap: 32px; }
+.pagina.texto { gap: 0; }
+.pagina.texto h2 { margin-top: 32px; }
+.topo { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.logo { border-radius: 26px; display: block; }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 0 0 8px; color: var(--ice); }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+.lead { font-size: 1.2rem; color: var(--muted); margin: 0; max-width: 34ch; }
+.bloco { background: var(--panel); border: 1px solid var(--linha); border-radius: 14px; padding: 20px 22px; }
+.bloco p:last-child, .bloco ul:last-child { margin-bottom: 0; }
+.passos strong { color: var(--gold); font-weight: 600; }
+a { color: var(--violet); text-underline-offset: 3px; }
+a:hover { color: var(--ice); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+code { font: 0.92em ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ice); background: var(--panel); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.data { color: var(--muted); font-size: 0.95rem; }
+.voltar { margin-bottom: 28px; }
+.voltar a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ivory); font-weight: 600; }
+.voltar img { border-radius: 5px; }
+.rodape { display: flex; flex-wrap: wrap; gap: 6px 10px; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--linha); padding-top: 20px; }
