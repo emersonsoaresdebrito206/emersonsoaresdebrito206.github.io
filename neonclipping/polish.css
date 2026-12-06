@@ -1,0 +1,122 @@
+/* NeonClipping visual polish — loaded last, additive only. */
+:root{--glow-pink:#ff4ba566;--glow-cyan:#58e8f755}
+
+/* Smooth global feel */
+*{scrollbar-width:thin;scrollbar-color:#493552 #0b0912}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#3d2c4a;border-radius:8px;border:2px solid #0b0912}
+*::-webkit-scrollbar-thumb:hover{background:#5a3f6b}
+*::-webkit-scrollbar-track{background:#0b0912}
+button,button.primary,button.secondary{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease,filter .16s ease}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
+
+/* Buttons: lift + glow on hover */
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.985)}
+button.primary:hover{box-shadow:0 6px 22px var(--glow-pink);filter:brightness(1.08)}
+button.primary.make:hover{box-shadow:0 6px 22px var(--glow-cyan)}
+button.secondary:hover{box-shadow:0 4px 16px var(--glow-cyan);filter:brightness(1.1)}
+button:disabled{transform:none;box-shadow:none;filter:none}
+
+/* Inputs: soft glow focus ring */
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:var(--cyan)!important;box-shadow:0 0 0 3px #58e8f726!important}
+input::selection,textarea::selection{background:#ff4ba580}
+
+/* Panels: hover breathing + sharper depth */
+.panel{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.panel:hover{border-color:#493560;box-shadow:0 14px 46px #000a}
+section.panel:hover{transform:translateY(-2px)}
+
+/* Choice cards (layouts, captions) */
+.choice,.caption-choice{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease!important}
+.choice:hover,.caption-choice:hover{transform:translateY(-3px);border-color:#6d477a!important;box-shadow:0 8px 26px #0009}
+.choice.active,.caption-choice.active{box-shadow:0 0 0 1px #ff4ba566,0 8px 26px #ff4ba522!important}
+
+/* Chips */
+.preset-row .chip{transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+
+/* Clip cards and result tiles */
+.clip-card,.mk{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.clip-card:hover,.mk:hover{transform:translateY(-3px);border-color:#5a3f6b;box-shadow:0 12px 32px #000b}
+.clip-card:hover{box-shadow:0 12px 32px #000b,0 0 0 1px #ff4ba533}
+
+/* Sidebar: nicer active and hover states */
+.nav{transition:background .15s ease,color .15s ease,border-radius .15s ease;border-radius:8px;padding:9px 12px!important}
+.nav:hover{background:#251b30;color:#e7dcef}
+.nav.active{box-shadow:inset 3px 0 0 var(--pink)}
+.sidebar{backdrop-filter:blur(2px)}
+
+/* Progress bars: animated shine */
+.progress-track,.mk .progress-track{border-radius:6px}
+#progress,#make-progress{background:linear-gradient(90deg,var(--pink),var(--cyan),var(--pink));background-size:200% 100%;animation:polish-shine 2.2s linear infinite}
+@keyframes polish-shine{to{background-position:-200% 0}}
+
+/* Frames strip */
+.frame-btn{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.frame-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px #000a}
+
+/* Hero: subtle entrance + pulsing bottom accent */
+main>header{animation:polish-fade .5s ease both}
+@keyframes polish-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>header::after{animation:polish-slide 5s ease-in-out infinite alternate}
+@keyframes polish-slide{from{background-position:0 0}to{background-position:100% 0}}
+
+/* Dialogs and support bar: glassy */
+dialog,#support-bar{border-radius:16px!important;backdrop-filter:blur(10px)}
+#support-bar{border:1px solid #ffffff22!important;box-shadow:0 10px 34px #0008}
+
+/* Small caps hierarchy for section numbers */
+.step{font-weight:800;letter-spacing:1px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Level 2: deeper visual upgrade ---- */
+
+/* Headline: gradient text instead of flat white */
+main>header h1{background:linear-gradient(92deg,#ffffff 30%,#ffb3d1 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+main>header h1 em{-webkit-text-fill-color:var(--pink)!important;text-shadow:0 4px 26px #ff4ba588}
+
+/* Brand in sidebar: glow */
+.brand div{transition:text-shadow .2s ease}
+.sidebar .brand:hover div{text-shadow:0 0 22px var(--glow-pink)}
+
+/* Panels: subtle gradient border via outline ring */
+.panel{outline:1px solid #ffffff0a;outline-offset:-1px}
+.import-panel{outline-color:#ff4ba526}
+
+/* Buttons: pill shape for primary actions */
+button.primary{border-radius:11px}
+.preset-row .chip{backdrop-filter:blur(4px)}
+
+/* Cards: video zoom on hover */
+.clip-card video,.mk video{transition:transform .25s ease,border-radius .25s ease}
+.clip-card:hover video,.mk:hover video{transform:scale(1.03)}
+.clip-card,.mk{overflow:hidden}
+
+/* Active chip: pop */
+.preset-row .chip.on{box-shadow:0 4px 16px var(--glow-pink)}
+
+/* Sidebar nav count badge: gradient */
+.nav span{background:linear-gradient(90deg,#54314d,#3a2244)!important}
+
+/* Keyboard focus ring everywhere */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* Export bar and queue panels: accent left border */
+.export-bar{border-left:3px solid var(--pink)}
+details.panel[open] summary{color:#fff}
+details.panel summary{transition:color .15s ease;cursor:pointer}
+details.panel summary:hover{color:#ffd9ec}
+
+/* Hero social buttons: lift on hover */
+.social a{transition:transform .16s ease,box-shadow .16s ease}
+.social a:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ff4ba544}
+
+/* Muted text slightly brighter for readability */
+.muted{transition:color .2s ease}
+
+/* Scroll-margin for anchors */
+[id]{scroll-margin-top:24px}
+
+/* Softer panel radius on small screens */
+@media(max-width:760px){.panel{border-radius:12px}main>header{border-radius:14px}}
